@@ -2,20 +2,19 @@ package ru.hawoline.cloudfilestorage.data.controller;
 
 import io.minio.ListObjectsArgs;
 import io.minio.MinioClient;
+import io.minio.PutObjectArgs;
 import io.minio.Result;
 import io.minio.errors.*;
 import io.minio.messages.Item;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import ru.hawoline.cloudfilestorage.data.PersonDetailsService;
 import ru.hawoline.cloudfilestorage.data.entity.FileResponse;
 import ru.hawoline.cloudfilestorage.data.entity.ResourceResponse;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -82,6 +81,40 @@ public class DirectoryController {
         }
 
         return responses;
+    }
+
+    @PostMapping
+    public @ResponseBody ResourceResponse createEmptyFolder(@RequestParam String path, Principal principal) {
+        try {
+            minioClient.putObject(
+                    PutObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(getFullPathToResource(path, principal))
+                            .stream(new ByteArrayInputStream(new byte[]{}), 0, -1)
+                            .build()
+            );
+
+            path = path.substring(0, path.length() - 1);
+            return new ResourceResponse(path, path.substring(path.lastIndexOf("/") + 1), "FOLDER");
+        } catch (ErrorResponseException e) {
+            throw new RuntimeException(e);
+        } catch (InsufficientDataException e) {
+            throw new RuntimeException(e);
+        } catch (InternalException e) {
+            throw new RuntimeException(e);
+        } catch (InvalidKeyException e) {
+            throw new RuntimeException(e);
+        } catch (InvalidResponseException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        } catch (ServerException e) {
+            throw new RuntimeException(e);
+        } catch (XmlParserException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private @NonNull String getFullPathToResource(String path, Principal principal) {

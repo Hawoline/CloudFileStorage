@@ -95,3 +95,6 @@ X-XSRF-TOKEN: {{csrf_token}}
 ###
 GET http://localhost:8080/directory?path=
 X-XSRF-TOKEN: {{csrf_token}}
+###
+POST http://localhost:8080/directory?path=dddf/dff/
+X-XSRF-TOKEN: {{csrf_token}}
