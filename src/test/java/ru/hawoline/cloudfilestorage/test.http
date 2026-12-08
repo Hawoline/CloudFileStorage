@@ -74,7 +74,7 @@ Content-Disposition: form-data; name="userId"
 
 123
 --WebAppBoundary--
-### Отправка файла и текстовых полей
+###
 GET http://localhost:8080/resource/download?path=test.jpg
 X-XSRF-TOKEN: {{csrf_token}}
 ###
@@ -82,4 +82,13 @@ GET http://localhost:8080/resource?path=/hello/sas.jpg
 X-XSRF-TOKEN: {{csrf_token}}
 ###
 DELETE http://localhost:8080/resource?path=/hello/test.jp
+X-XSRF-TOKEN: {{csrf_token}}
+###
+POST http://localhost:8080/resource/move?from=hello/sas.jpg&to=df.jpg
+X-XSRF-TOKEN: {{csrf_token}}
+###
+POST http://localhost:8080/resource/move?from=df.jpg&to=daf.jpg
+X-XSRF-TOKEN: {{csrf_token}}
+###
+GET http://localhost:8080/resource/search?query=dw
 X-XSRF-TOKEN: {{csrf_token}}
