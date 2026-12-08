@@ -92,3 +92,6 @@ X-XSRF-TOKEN: {{csrf_token}}
 ###
 GET http://localhost:8080/resource/search?query=dw
 X-XSRF-TOKEN: {{csrf_token}}
+###
+GET http://localhost:8080/directory?path=
+X-XSRF-TOKEN: {{csrf_token}}
